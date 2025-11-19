@@ -20,11 +20,20 @@
 // export default Header
 
 
-
 import React, { useState } from "react";
 
 const Header = () => {
-  const [open, setOpen] = useState(false);
+  const [openBooks, setOpenBooks] = useState(false);
+  const [openMobiles, setOpenMobiles] = useState(false);
+    const [openTv, setOpenTv] = useState(false);
+
+
+  const closeAll = () => {
+    setOpenBooks(false);
+    setOpenMobiles(false);
+     setOpenTv(false);
+
+  };
 
   return (
     <>
@@ -34,25 +43,39 @@ const Header = () => {
         flex justify-center gap-10 py-3 text-sm shadow-md relative z-20"
       >
         <button
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            closeAll();
+            setOpenBooks(true);
+          }}
           className="hover:text-orange-600"
         >
           Books & More
         </button>
 
         <button
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            closeAll();
+            setOpenMobiles(true);
+          }}
           className="hover:text-orange-600"
         >
           Mobiles & Tablets
         </button>
 
-        <a href="#" className="hover:text-orange-600">
-          Mobiles & Tablets
-        </a>
-        <a href="#" className="hover:text-orange-600">
+        {/* <a href="#" className="hover:text-orange-600">
           TVs & Electronics
-        </a>
+        </a> */}
+
+        <button
+          onClick={() => {
+            closeAll();
+            setOpenTv(true);
+          }}
+          className="hover:text-orange-600"
+        >
+          TVs & Electronics
+        </button>
+
         <a href="#" className="hover:text-orange-600">
           Laptop & Accessories
         </a>
@@ -67,16 +90,17 @@ const Header = () => {
         </a>
       </section>
 
-      {/* MEGA MENU */}
-      {open && (
+      {/* ---------------------------------------------------------
+         MEGA MENU 1 — BOOKS & MORE  
+      ---------------------------------------------------------- */}
+      {openBooks && (
         <div
-          className="fixed top-[70px] inset-x-16     /* LEFT + RIGHT SPACE */
-          h-[calc(100vh-80px)] bg-white z-10 
-          px-10 py-8 overflow-auto rounded-lg shadow-lg"
+          
+          className="fixed top-[70px] inset-x-16 h-[calc(100vh-80px)] 
+          bg-white z-10 px-10 py-8 overflow-auto rounded-lg shadow-lg"
         >
-          {/* Close Button */}
           <button
-            onClick={() => setOpen(false)}
+            onClick={closeAll}
             className="absolute top-4 right-8 text-2xl font-bold"
           >
             ✕
@@ -85,7 +109,10 @@ const Header = () => {
           {/* Mega Menu Container */}
           <div className="grid grid-cols-6 gap-6">
             {/* COL 1 */}
-            <div className="bg-gray-100 p-4 rounded">
+            <div
+              className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]
+"
+            >
               <h3 className="font-bold text-orange-600 mb-2">Mobiles</h3>
               <p>Galaxy AI Phones</p>
               <p>IPhones</p>
@@ -109,8 +136,11 @@ const Header = () => {
             </div>
 
             {/* COL 2 */}
-            <div className="bg-white p-4 rounded">
-              <h3 className="font-bold text-orange-600 mb-2">Carvaan</h3>
+            <div
+              className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]
+"
+            >
+              <h3 className="font-bold text-orange-600 mb-1">Carvaan</h3>
               <p>Carvaan</p>
               <p>Itel</p>
               <p>Tecno</p>
@@ -134,7 +164,7 @@ const Header = () => {
             </div>
 
             {/* COL 3 */}
-            <div className="bg-gray-100 p-4 rounded">
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <h3 className="font-bold text-orange-600 mb-2">Cases & Covers</h3>
               <p>Powerbanks</p>
               <p>Memory Cards</p>
@@ -142,7 +172,7 @@ const Header = () => {
               <p>Pendrives</p>
               <p>Screen Protectors</p>
 
-              <h3 className="font-bold text-orange-600 mt-4 mb-2">
+              <h3 className="font-bold text-orange-600 mt-2 mb-2">
                 Accessories Brands
               </h3>
               <p>Apple</p>
@@ -158,7 +188,10 @@ const Header = () => {
             </div>
 
             {/* COL 4 */}
-            <div className="bg-white p-4 rounded">
+            <div
+              className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]
+"
+            >
               <p>Fingers</p>
               <p>Gripp</p>
               <p>Inbase</p>
@@ -179,7 +212,7 @@ const Header = () => {
             </div>
 
             {/* COL 5 */}
-            <div className="bg-gray-100 p-4 rounded">
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <p>RIBET</p>
               <p>Redmi</p>
               <p>Zebronics</p>
@@ -196,7 +229,7 @@ const Header = () => {
             <div className="bg-gray-100 p-4 rounded flex items-center justify-center">
               <img
                 src="https://img-prd-pim.poorvika.com/navigation/Google-Pixel-10-Pro-5G.webp"
-                className="rounded-lg"
+                className="rounded-lg h-full w-full"
                 alt="Google Pixel"
               />
             </div>
@@ -204,16 +237,15 @@ const Header = () => {
         </div>
       )}
 
-      {/* MEGA MENU for Mobiles & Tablets */}
-      {open && (
+      {/* MEGA MENU 2 — MOBILES & TABLETS  */}
+      {openMobiles && (
         <div
-          className="fixed top-[70px] inset-x-16     /* LEFT + RIGHT SPACE */
-          h-[calc(100vh-80px)] bg-white z-10 
-          px-10 py-8 overflow-auto rounded-lg shadow-lg"
+          onClick={closeAll}
+          className="fixed top-[70px] inset-x-16 h-[calc(100vh-80px)] 
+          bg-white z-10 px-10 py-8 overflow-auto rounded-lg shadow-lg"
         >
-          {/* Close Button */}
           <button
-            onClick={() => setOpen(false)}
+            onClick={closeAll}
             className="absolute top-4 right-8 text-2xl font-bold"
           >
             ✕
@@ -222,17 +254,19 @@ const Header = () => {
           {/* Mega Menu Container */}
           <div className="grid grid-cols-6 gap-6">
             {/* COL 1 */}
-            <div className="bg-gray-100 p-6 rounded space-y-2  text-sm text-gray-600">
+            <div
+              className="bg-[#ebebeb] p-6 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]
+  "
+            >
               <h3 className="font-bold text-orange-600 mb-2">Laptops</h3>
-              <p >MacBooks</p>
+              <p>MacBooks</p>
               <p>MacBooks Air</p>
               <p>MacBooks Pro</p>
               <p>2 In 1 Laptops</p>
               <p>Gaming Laptops</p>
               <p>Windows Laptops</p>
-              {/* <p>Laptop Brands</p> */}
-              <h3 className="font-bold text-orange-600 mb-2">Laptop Brands</h3>
 
+              <h3 className="font-bold text-orange-600 mb-2">Laptop Brands</h3>
               <p>Apple</p>
               <p>Asus</p>
               <p>Dell</p>
@@ -240,21 +274,21 @@ const Header = () => {
               <p>Lenovo</p>
               <p>Acer</p>
               <p>Samsung</p>
-              {/* <p>Desktop PCs</p> */}
-              <h3 className="font-bold text-orange-600 mb-2">Desktop PCs</h3>
 
+              <h3 className="font-bold text-orange-600 mb-2">Desktop PCs</h3>
               <p>All In One PCs</p>
             </div>
 
             {/* COL 2 */}
-            <div className="bg-white p-4 rounded text-sm">
+            <div className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <p>IMac</p>
               <p>Tower PCs</p>
               <p>Mini PCs</p>
-              <h3 className="font-bold text-orange-600 flex  mb-2">
+              <h3 className="font-bold text-orange-600 mb-2">
                 Refurbished Laptops
               </h3>
-              <h3 className="font-bold text-orange-600 flex mb-2">
+
+              <h3 className="font-bold text-orange-600 mb-2">
                 Computer & Laptop Accessories
               </h3>
               <p>Chargers</p>
@@ -272,40 +306,41 @@ const Header = () => {
             </div>
 
             {/* COL 3 */}
-            <div className="bg-gray-100 p-4 rounded">
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <p>Mouse</p>
               <p>Pendrives</p>
               <p>Stylus Pens</p>
               <p>Screen Protectors</p>
               <p>Webcams</p>
               <p>Mouse Pad</p>
+
               <h3 className="font-bold text-orange-600 mb-2">Networking</h3>
               <p>Data Card & Dongles</p>
-              <h3 className="font-bold text-orange-600 mb-2">Tabs & IPad</h3>
 
+              <h3 className="font-bold text-orange-600 mb-2">Tabs & IPad</h3>
               <p>IPad</p>
               <p>Tabs</p>
-              {/* <p>Brands</p> */}
-              <h3 className="font-bold text-orange-600 mb-2">Brands</h3>
 
+              <h3 className="font-bold text-orange-600 mb-2">Brands</h3>
               <p>Apple</p>
               <p>Lenovo</p>
               <p>Samsung</p>
+
               <h3 className="font-bold text-orange-600 mb-2">
                 Tabs & IPad Accessories
               </h3>
-
               <p>Chargers</p>
             </div>
 
             {/* COL 4 */}
-            <div className="bg-white p-4 rounded">
+            <div className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <p>Adapters</p>
               <p>Cases & Covers</p>
               <p>Screen Protectors</p>
               <p>Pencil</p>
               <p>Cables</p>
               <p>Tab Keyboards</p>
+
               <h3 className="font-bold text-orange-600 mb-2">
                 Computer Peripherals
               </h3>
@@ -322,7 +357,7 @@ const Header = () => {
             </div>
 
             {/* COL 5 */}
-            <div className="bg-gray-100 p-4 rounded">
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
               <p>Desktop Ram</p>
               <p>Laptop Ram</p>
               <p>Processors</p>
@@ -333,11 +368,179 @@ const Header = () => {
             </div>
 
             {/* COL 6 - IMAGE */}
-            <div className="bg-gray-100 p-4 rounded flex items-center justify-center">
+            <div className="bg-[#ebebeb] p-4 rounded flex items-center justify-center">
               <img
                 src="https://img-prd-pim.poorvika.com/navigation/Lenovo-LOQ-gaming-laptop-W.webp"
+                className="rounded-lg h-full w-full"
+                alt="Laptop"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MEGA MENU 3 —    TVs & Electronics  */}
+      {openTv && (
+        <div
+          onClick={closeAll}
+          className="fixed top-[70px] inset-x-16 h-[calc(100vh-80px)] 
+          bg-white z-10 px-10 py-8 overflow-auto rounded-lg shadow-lg"
+        >
+          <button
+            onClick={closeAll}
+            className="absolute top-4 right-8 text-2xl font-bold"
+          >
+            ✕
+          </button>
+
+          {/* Mega Menu Container */}
+          <div className="grid grid-cols-6 gap-6">
+            {/* COL 1 */}
+            <div
+              className="bg-[#ebebeb] p-6 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]
+  "
+            >
+              <h3 className="font-bold text-orange-600 mb-2">Television</h3>
+              <p>8K Ultra HD TVs</p>
+              <p>4K Ultra HD TVs</p>
+              <p>Full HD TVs</p>
+              <p>HD TVs</p>
+              <p>QLED TVs</p>
+              <p>OLED TVs</p>
+              <p>Smart TVs</p>
+              <p>Android TVs</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">TV Brands</h3>
+              <p>Haier</p>
+              <p>LG</p>
+              <p>Mi</p>
+              <p>Redmi</p>
+              <p>Realme</p>
+              <p>Samsung</p>
+              <p>Sony</p>
+            </div>
+
+            {/* COL 2 */}
+            <div className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
+              <h3 className="font-bold text-orange-600 mb-2">Brands</h3>
+              <p>TCL</p>
+              <p>Zebronics</p>
+              <p>Happyu</p>
+              <p>Xiaomi</p>
+              <p>Cellecor</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">TV Screen Size</h3>
+              <p>28 - 32 Inch</p>
+              <p>39 - 43 Inch</p>
+              <p>48 - 55 Inch</p>
+              <p>60 - 79 Inch</p>
+              <p>80 Inch & Above</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">TV Accessories</h3>
+              <p>Stabilizers</p>
+              <p>Surge Protectors</p>
+              <p>Cables</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">Entertainment</h3>
+              <p>Gaming</p>
+              <p>NEXT</p>
+            </div>
+
+            {/* COL 3 */}
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
+              <h3 className="font-bold text-orange-600 mb-2">Console</h3>
+              <p>Console</p>
+              <p>Controllers</p>
+              <p>Headset</p>
+              <p>Games</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">
+                Streaming Devices
+              </h3>
+              <p>TV Stick</p>
+              <p>TV Box</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">
+                Gaming Accessories
+              </h3>
+              <p>Gaming Chairs</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">Audio</h3>
+              <p>Luxury Audio Brands</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">
+                Headphones & Headsets
+              </h3>
+              <p>Wired</p>
+              <p>Wireless</p>
+              <p>True Wireless</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">Speakers</h3>
+              <p>Bluetooth Speakers</p>
+
+              <p>NEXT</p>
+            </div>
+
+            {/* COL 4 */}
+            <div className="bg-white p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
+              <h3 className="font-bold text-orange-600 mb-2">Music Player</h3>
+              <p>Music Player</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">Speakers</h3>
+              <p>Party Speakers</p>
+              <p>Portable Speakers</p>
+              <p>Smart Speakers</p>
+              <p>Sound Bars</p>
+
+              <h3 className="font-bold text-orange-600 mb-2">Audio Brands</h3>
+              <p>Apple</p>
+              <p>Amazon</p>
+              <p>Anker Soundcore</p>
+              <p>Bose</p>
+              <p>Boat</p>
+              <p>Conekt</p>
+              <p>JBL</p>
+              <p>LG</p>
+              <p>Marshall</p>
+              <p>Noise</p>
+              <p>Redmi</p>
+
+              <p>NEXT</p>
+            </div>
+
+            {/* COL 5 */}
+            <div className="bg-[#ebebeb] p-4 rounded font-roboto text-[14px] font-normal leading-[28px] text-[#606060]">
+              <h3 className="font-bold text-orange-600 mb-2">
+                Audio Brands (More)
+              </h3>
+              <p>Realme</p>
+              <p>Sony</p>
+              <p>Skullcandy</p>
+              <p>Samsung</p>
+              <p>Ambrane</p>
+              <p>HapiPola</p>
+              <p>Zebronics</p>
+              <p>Gionee</p>
+              <p>Fingers</p>
+              <p>HP</p>
+              <p>Itel</p>
+              <p>Swiss Military</p>
+              <p>OnePlus</p>
+              <p>Saregama</p>
+              <p>Nothing</p>
+              <p>Urban</p>
+              <p>Tecno</p>
+              <p>Yarr</p>
+
+              <p>NEXT</p>
+            </div>
+
+            {/* COL 6 - IMAGE */}
+            <div className="bg-gray-100 p-4 rounded flex items-center justify-center">
+              <img
+                src="https://img-prd-pim.poorvika.com/navigation/lenovo-legion.webp"
                 className="rounded-lg"
-                alt="Google Pixel"
+                alt="Laptop"
               />
             </div>
           </div>
